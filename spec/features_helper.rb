@@ -20,19 +20,32 @@ RSpec.configure do |config|
   end
 end
 
-# Suppress session reset errors from ChromeDriver CDP protocol
-# See: https://github.com/teamcapybara/capybara/issues/2810
-# Patches Capybara::Session to handle invalid URL errors during reset
-module CapybaraSessionResetPatch
+# Override https://github.com/teamcapybara/capybara/blob/master/lib/capybara/selenium/driver_specializations/chrome_driver.rb
+module ChromeDriverResetPatch
   def reset!
-    super
-  rescue Selenium::WebDriver::Error::InvalidArgumentError => e
-    # Ignore "* is not a valid URL" errors during session cleanup
-    raise unless e.message.include?('is not a valid URL')
+    # Use instance variable directly so we avoid starting the browser just to reset the session
+    return unless @browser
+
+    switch_to_window(window_handles.first)
+    window_handles.slice(1..).each { |win| close_window(win) }
+    return super if chromedriver_version < 73
+
+    timer = Capybara::Helpers.timer(expire_in: 10)
+    begin
+      clear_storage unless uniform_storage_clear?
+      @browser.navigate.to('about:blank')
+      wait_for_empty_page(timer)
+    rescue *unhandled_alert_errors
+      accept_unhandled_reset_alert
+      retry
+    end
+
+    execute_cdp('Storage.clearDataForOrigin', origin: 'http://127.0.0.1', storageTypes: storage_types_to_clear)
   end
 end
 
-Capybara::Session.prepend(CapybaraSessionResetPatch)
+require 'capybara/selenium/driver_specializations/chrome_driver'
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeDriverResetPatch)
 
 # ------------------------------------------------------------
 # Capybara etc.
