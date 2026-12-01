@@ -70,6 +70,7 @@ describe 'presigned objects and versions', js: true do
       end
     end
     log_out!
+    sleep 1
   end
 
   it 'click download button - no mock storage service available', js: true do
