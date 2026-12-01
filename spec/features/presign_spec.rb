@@ -238,7 +238,7 @@ describe 'presigned objects and versions', js: true do
       response_assembly_200(token, 10)
     )
 
-    puts "ZZZ click download version"
+    puts 'ZZZ click download version'
     click_button('Download version')
 
     sleep 2
@@ -247,7 +247,7 @@ describe 'presigned objects and versions', js: true do
       click_button('Close')
     end
 
-    puts "ZZZ click breadcrumbs"
+    puts 'ZZZ click breadcrumbs'
     within('.breadcrumbs') do
       click_link("Object: #{obj.ark}")
     end
@@ -258,7 +258,7 @@ describe 'presigned objects and versions', js: true do
       response_assembly_200(token, 10)
     )
 
-    puts "ZZZ click download object"
+    puts 'ZZZ click download object'
     click_button('Download object')
 
     sleep 1
@@ -277,7 +277,7 @@ describe 'presigned objects and versions', js: true do
       end
     end
 
-    puts "ZZZ click continue previous download"
+    puts 'ZZZ click continue previous download'
     click_button('Continue Previous Download')
 
     sleep 1
@@ -290,7 +290,7 @@ describe 'presigned objects and versions', js: true do
       click_button('Close')
     end
 
-    puts "ZZZ click download object again" 
+    puts 'ZZZ click download object again'
     click_button('Download object')
 
     sleep 1
@@ -305,7 +305,7 @@ describe 'presigned objects and versions', js: true do
       end
     end
 
-    puts "ZZZ click replace with new download"
+    puts 'ZZZ click replace with new download'
     click_button('Download Current Object')
 
     sleep 1
