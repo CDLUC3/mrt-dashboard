@@ -20,6 +20,20 @@ RSpec.configure do |config|
   end
 end
 
+# Suppress session reset errors from ChromeDriver CDP protocol
+# See: https://github.com/teamcapybara/capybara/issues/2810
+# Patches Capybara::Session to handle invalid URL errors during reset
+module CapybaraSessionResetPatch
+  def reset!
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError => e
+    # Ignore "* is not a valid URL" errors during session cleanup
+    raise unless e.message.include?('is not a valid URL')
+  end
+end
+
+Capybara::Session.prepend(CapybaraSessionResetPatch)
+
 # ------------------------------------------------------------
 # Capybara etc.
 
