@@ -238,7 +238,6 @@ describe 'presigned objects and versions', js: true do
       response_assembly_200(token, 10)
     )
 
-    puts 'ZZZ click download version'
     click_button('Download version')
 
     sleep 2
@@ -247,18 +246,16 @@ describe 'presigned objects and versions', js: true do
       click_button('Close')
     end
 
-    puts 'ZZZ click breadcrumbs'
     within('.breadcrumbs') do
       click_link("Object: #{obj.ark}")
     end
 
-    mock_assembly(
+    mock_assembly_with_download(
       obj.node_number,
       ApplicationController.encode_storage_key(obj.ark),
       response_assembly_200(token, 10)
     )
 
-    puts 'ZZZ click download object'
     click_button('Download object')
 
     sleep 1
@@ -277,7 +274,6 @@ describe 'presigned objects and versions', js: true do
       end
     end
 
-    puts 'ZZZ click continue previous download'
     click_button('Continue Previous Download')
 
     sleep 1
@@ -290,7 +286,6 @@ describe 'presigned objects and versions', js: true do
       click_button('Close')
     end
 
-    puts 'ZZZ click download object again'
     click_button('Download object')
 
     sleep 1
@@ -305,22 +300,9 @@ describe 'presigned objects and versions', js: true do
       end
     end
 
-    puts 'ZZZ click replace with new download'
     click_button('Download Current Object')
 
-    sleep 1
-
-    # NOTE: cannot successfully mock the download initiated from javascript
-
-    # mock_assembly(
-    #   @obj.node_number,
-    #   ApplicationController.encode_storage_key(@obj.ark),
-    #   response_assembly_200
-    # )
-
-    # within('#assembly-dialog h3.h-title') do
-    #   expect(page.text).to eq('Title: Object 1; Object 1 (version 1)')
-    # end
+    sleep 3
   end
 
 end
