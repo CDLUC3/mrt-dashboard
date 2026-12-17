@@ -64,7 +64,7 @@ ENV RAILS_ENV='docker'
 ENV RACK_ENV='docker'
 ENV RAILS_MAX_THREADS=5
 
-COPY --from=build $RAILS_ROOT $RAILS_ROOT
+COPY --from=build --exclude=tmp/ $RAILS_ROOT $RAILS_ROOT
 COPY --from=build /usr/local/bundle /usr/local/bundle
 
 EXPOSE 3000 8086 1234
