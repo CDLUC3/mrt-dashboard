@@ -99,7 +99,7 @@ def log_in_with(user_id, password)
     fill_in 'password', with: password
     click_button 'Login'
   end
-  wait_for_ajax!
+  find('nav.menu span.login-message, main p.error-message', text: /Logged in as |Login unsuccessful/)
 end
 
 def log_out!
