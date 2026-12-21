@@ -52,6 +52,7 @@ RUN if [ -n "$BUILD_TAG" ]; then \
 FROM public.ecr.aws/lambda/ruby:3.4
 
 RUN dnf clean all && \
+    dnf -y install mariadb105 && \
     dnf -y update && \
     dnf -y upgrade
 
@@ -76,4 +77,4 @@ EXPOSE 3000 8086 1234
 ENV TZ=America/Los_Angeles
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
-CMD ["sh", "-c", "bundle exec puma -C config/application.rb -p 8086 -t 0:$RAILS_MAX_THREADS"]
+ENTRYPOINT ["sh", "-c", "bundle exec puma -C config/application.rb -p 8086 -t 0:${RAILS_MAX_THREADS}"]
