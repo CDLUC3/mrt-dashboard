@@ -20,9 +20,9 @@ describe 'login', js: true do
 
   it 'accepts valid credentials' do
     log_in_with(user_id, password)
+    expect(page.text).to include("Logged in as #{user_name}")
     expect(page).not_to have_content('Login unsuccessful')
     expect(page).to have_content('Logout')
-    expect(page).to have_content("Logged in as #{user_name}")
   end
 
   it 'supports logout' do
@@ -34,7 +34,7 @@ describe 'login', js: true do
 
   it 'rejects invalid credentials' do
     log_in_with("not #{user_id}", "not #{password}")
-    expect(page).to have_content('Login unsuccessful')
+    expect(page.text).to include('Login unsuccessful')
   end
 
 end
